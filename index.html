@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HGAL Academy: Growth & Development</title>
+    <!-- Importing Merriweather font for the lecture text and Inter for UI elements -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CORE VARIABLES & RESET --- */
+        :root {
+            --bg-color: #121212; /* Deep Charcoal */
+            --text-color: #E0E0E0; /* High contrast off-white */
+            --accent-color: #BB86FC; /* Soft Purple for emphasis */
+            --highlight-color: #03DAC6; /* Teal for specific terms */
+            --vip-color: #FFD700; /* Gold for VIP */
+            --font-main: 'Merriweather', serif;
+            --font-ui: 'Inter', sans-serif;
+            --spacing-unit: 1.8rem;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: linear-gradient(180deg, #121212 0%, #1a1a1a 100%);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            font-size: 26px; /* As requested */
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: 100px; /* Space for bottom scroll */
+        }
+
+        /* --- SCROLL PROGRESS BAR --- */
+        #progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+
+        #progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-color), var(--highlight-color));
+            width: 0%;
+            transition: width 0.1s ease-out;
+            box-shadow: 0 0 10px var(--accent-color);
+        }
+
+        /* --- LAYOUT CONTAINER --- */
+        .container {
+            max-width: 800px; /* Optimal reading width */
+            margin: 0 auto;
+            padding: 20px 20px;
+        }
+
+        /* --- LOGO STYLING --- */
+        .header-logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 40px;
+            margin-bottom: 60px;
+            opacity: 0; 
+            animation: fadeInLogo 1.5s ease-out forwards;
+        }
+
+        .header-logo img {
+            width: 100%;
+            max-width: 350px; /* Controlled size but high quality */
+            height: auto;
+            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.1));
+        }
+
+        @keyframes fadeInLogo {
+            to { opacity: 1; }
+        }
+
+        /* --- TEXT ELEMENTS --- */
+        p {
+            margin-bottom: var(--spacing-unit);
+            color: #d1d1d1;
+        }
+
+        /* Subtle emphasis for keywords */
+        strong {
+            color: #fff;
+            font-weight: 700;
+        }
+        
+        /* Highlight specific terms */
+        .highlight {
+            color: var(--accent-color);
+            font-style: italic;
+        }
+
+        .term {
+            color: var(--highlight-color);
+            font-weight: bold;
+        }
+
+        /* Heading styles integrated into flow */
+        h1, h2, h3 {
+            font-family: var(--font-ui);
+            color: #ffffff;
+            margin-top: 60px;
+            margin-bottom: 30px;
+            line-height: 1.3;
+        }
+
+        h1 { font-size: 2.5rem; text-align: center; color: var(--accent-color); }
+        h2 { font-size: 1.8rem; border-left: 4px solid var(--accent-color); padding-left: 15px; }
+        h3 { font-size: 1.4rem; color: var(--highlight-color); }
+
+        /* List styling to look like continuous text */
+        ul {
+            list-style: none;
+            margin-bottom: var(--spacing-unit);
+        }
+
+        li {
+            margin-bottom: 15px;
+            padding-left: 20px;
+            border-left: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Tables for data (Teeth, etc.) */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 40px 0;
+            font-family: var(--font-ui);
+            font-size: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .data-table th, .data-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .data-table th {
+            background-color: rgba(187, 134, 252, 0.1);
+            color: var(--accent-color);
+        }
+
+        /* IQ Formula styling */
+        .formula-box {
+            text-align: center;
+            padding: 30px;
+            margin: 40px 0;
+            background: rgba(3, 218, 198, 0.05);
+            border-radius: 12px;
+            font-family: var(--font-ui);
+        }
+
+        .fraction {
+            display: inline-block;
+            vertical-align: middle;
+            text-align: center;
+        }
+
+        .top { border-bottom: 2px solid #fff; display: block; padding: 0 10px; }
+        .bottom { display: block; padding: 0 10px; }
+
+        /* --- ANIMATIONS --- */
+        .reveal-text {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .reveal-text.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- VIP SECTION (Continuous Flow) --- */
+        .vip-notice {
+            margin-top: 80px;
+            padding-top: 40px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .vip-text {
+            color: var(--vip-color);
+            font-weight: bold;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .vip-btn-container {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .pointer-emoji {
+            font-size: 40px;
+            animation: bounce 1.5s infinite;
+        }
+
+        .vip-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            color: #000;
+            padding: 20px 50px;
+            font-family: var(--font-ui);
+            font-weight: 800;
+            font-size: 24px;
+            text-decoration: none;
+            border-radius: 50px;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+            animation: pulseBtn 2s infinite;
+        }
+
+        .vip-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+
+        @keyframes pulseBtn {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            body { font-size: 20px; }
+            .header-logo img { max-width: 80%; }
+            .vip-button { width: 100%; text-align: center; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Scroll Progress -->
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <div class="container">
+        <!-- Logo -->
+        <div class="header-logo">
+            <img src="https://i.imgur.com/eP0BFrd.png" alt="HGAL Academy Logo">
+        </div>
+
+        <!-- Lecture Content -->
+        <div id="lecture-content">
+
+            <div class="reveal-text">
+                <h1>Growth and Development</h1>
+                <p>Hello! 👋 Welcome to today’s session. I’m so excited to guide you through this because understanding <strong>Growth and Development</strong> is absolutely foundational for a Nurse.</p>
+                <p>Imagine you are a detective 🕵️‍♀️. To solve a case, you need to know what is "normal" so you can spot what is "strange," right?</p>
+                <p>In the same way, a Nurse must know exactly what to expect from a child at any given age. You need to know when certain behaviors usually pop up. Why? Because you use this knowledge to judge if a child is doing okay or if they need help.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>When you, as a Nurse, understand these stages, you can create a perfect plan for the child's total care. 🏥</p>
+                <p>It also helps you understand <em>why</em> certain illnesses strike specific age groups. Even better? You can teach mothers how to observe their own children! 👩‍👧 You’ll be able to spot abnormal behaviors, physical handicaps, or mental issues early and refer them for help immediately.</p>
+                <p>Now, here is a golden rule: <strong>All children go through a normal sequence of growth, but NOT at the same rate.</strong></p>
+                <p>There is a connection between physical growth, mental, emotional, and sexual development. But be careful! ⚠️ It is dangerous to try and force a child into a standard pattern. Growth isn't caused by just one thing—it’s a mix of heredity, race, nationality, sex, and environment.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h2>Defining the Basics</h2>
+                <p>Before we go deeper, let’s make sure we understand our two main characters today: <strong>Growth</strong> and <strong>Development</strong>.</p>
+                <p>🌱 <strong>1. Growth:</strong> This is about an increase in <em>size</em>. Think weight and height. It’s physical. It allows the body to function more effectively.</p>
+                <p>🧩 <strong>2. Development:</strong> This is an increase in <em>complexity</em>. It’s about skill improvement and functional capacity. It’s the ability to do harder things better.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>Development actually happens through three main processes. Let's break them down:</p>
+                <p>🔹 <strong>Maturation:</strong> This is like fruit ripening. It’s a qualitative change. It isn't caused by learning or experience; it just happens because time passes. It is simply a process of ripening.</p>
+                <p>🔹 <strong>Adaptation:</strong> This is the body’s way of accommodating or adjusting to meet environmental needs. It’s how we fit into our world.</p>
+                <p>🔹 <strong>Learning:</strong> This is acquiring knowledge through experience. It’s a permanent change in behavior resulting from experience, experimentation, and training. This is induced by interacting with the environment.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>Here is an easy way to remember the difference: <strong>Learning is externally oriented</strong> (comes from outside), while <strong>Maturation is internally oriented</strong> (comes from inside).</p>
+                <p>A child’s behavior follows a clear pattern: Sitting ➡️ Crawling ➡️ Standing ➡️ Walking ➡️ Running. Maturation and learning work together here.</p>
+                <p>Okay, let’s look at the different types of development:</p>
+                <ul>
+                    <li>💪 <strong>Physical Development:</strong> The body’s physical and physiological changes.</li>
+                    <li>🤝 <strong>Social Development:</strong> Becoming aware of others. How the child interacts at home, school, and with peers (their age group).</li>
+                    <li>❤️ <strong>Emotional Development:</strong> Dealing with affection and cognition (thinking).</li>
+                </ul>
+                <p>Remember, the individual is a WHOLE entity. If one part malfunctions, it affects the rest. For example, a physical defect might cause social or emotional problems. Everything is connected! 🔗</p>
+            </div>
+
+            <div class="reveal-text">
+                <h2>General Principles of Development</h2>
+                <p>Now that we have the definitions, let’s talk about the <strong>Rules of the Road</strong> for growth. Scientists call these principles.</p>
+                <p>Let's start with the <strong>Direction of Growth</strong>. Imagine drawing a person. How does nature do it?</p>
+                <p>⬇️ <strong>1. Cephalo-Caudal:</strong> This is a fancy way of saying "Head to Tail." Growth proceeds from the head downwards. For example, the brain attains 70% of its growth by age 2! This is why parents need to stimulate infants early. Show them bright toys in the first week of life to wake up that visual perception!</p>
+                <p>↔️ <strong>2. Proximo-Distal:</strong> This means growth proceeds from the center axis outwards. The trunk develops before the buds (arms and legs). Even movement follows this! A baby uses their whole hand first (general movement) before they can pick up a tiny object with their thumb and forefinger (pincer grasp). This is why we wait until a child is ready before teaching certain skills.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>Next, let's look at the <strong>Principle of Differentiation</strong>.</p>
+                <p>Growth goes from simple to complex. From general to specific. Think about fertilization: it starts with a single cell and becomes trillions of cells forming a human body! 🧬</p>
+                <p>Then we have the <strong>Principle of Asynchronous Growth</strong>. "Asynchronous" just means "not at the same time." Different body parts grow at different times. When one part is growing fast, others might rest. For instance, at conception, the placenta develops before the fetus.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>Let's move on to the <strong>Principle of Discontinuity of Growth Rate</strong>.</p>
+                <p>Growth speed changes! 🏎️ It’s very fast from birth to 2 years, then it slows down, and then—BOOM—adolescent growth spurt hits around 10 years.</p>
+                <p>Also, remember the <strong>Principle of Complexity</strong>. Growth is interwoven. A physical issue will likely cause emotional and social issues.</p>
+                <p>And of course, the <strong>Principle of Uniqueness</strong>. Each person is unique. No two people are exactly the same, not even identical twins! 👯‍♂️</p>
+            </div>
+
+            <div class="reveal-text">
+                <p>Finally, consider the <strong>Modifiability of the Rate Pattern</strong>.</p>
+                <p>Growth is innate (born with us) and the urge to grow is strong, but outside factors can change it. Let's look at what can modify growth:</p>
+                <ul>
+                    <li>🧬 <strong>Genetic Accident:</strong> Abnormalities can cause impairments like albinism or mental retardation.</li>
+                    <li>🤰 <strong>Interference with Fetal Development:</strong> Accidents during pregnancy, diseases like German measles, high fever, or radiation before 34 weeks can cause abnormalities. Poor nutrition can slow brain development.</li>
+                    <li>🏠 <strong>Environmental Influence:</strong> If a child has no mental stimulation, their intellect will be retarded. The first 6 years are critical!</li>
+                    <li>💔 <strong>Emotional Growth:</strong> A tense home with fighting parents can make a child aggressive or withdrawn. Separating a child from their mother before age 5 can deeply affect their emotions.</li>
+                </ul>
+            </div>
+
+            <div class="reveal-text">
+                <h2>Development of the Child</h2>
+                <p>Okay, let’s zoom out and look at the timeline. We divide development into two periods: <strong>Pre-natal</strong> (before birth) and <strong>Post-natal</strong> (after birth).</p>
+                <p>⚠️ <strong>The first 8 weeks of life are the most critical.</strong> Why? because the organs, nervous system, blood, and heart are forming. Any chemical changes in the mother's blood (virus, drugs) can cause mal-development.</p>
+                <p>After this, the fetus grows until it is viable (able to survive outside) at 24 weeks.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3>Genetic & External Influences</h3>
+                <p><strong>Genetic Influence</strong> affects unique characteristics like sex, Genotype (internal makeup), and Phenotype (external look, like color).</p>
+                <p><strong>External Fetal Environment</strong> is also huge. The amniotic fluid, nutrients (protein), hormones, oxygen, and chemicals from the mother all play a part. Damage can come from poor diet, drugs, radiation, the mother's age, infectious diseases, Rhesus blood factors, or emotional status.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h3>Understanding Language 🗣️</h3>
+                <p>Here is a fun fact: Children learn to <em>understand</em> language before they can <em>speak</em> it. It starts with the birth cry!</p>
+                <ul>
+                    <li><strong>12 months:</strong> Baby can use 3-4 words.</li>
+                    <li><strong>18 months:</strong> Vocabulary increases rapidly.</li>
+                    <li><strong>2 years:</strong> Baby can use 272 – 300 words.</li>
+                    <li><strong>3 years:</strong> 800 – 1,000 words! And 80% of it is legible.</li>
+                </ul>
+            </div>
+
+            <div class="reveal-text">
+                <h2>Infant Growth & Development: The Timeline</h2>
+                <p>Let’s walk through the first year, month by month. This is what you need to watch for.</p>
+
+                <p class="term">👶 Birth – 1 month</p>
+                <p>There is steady weight gain. Height increases by 2.5cm in the first 6 months. The baby may lift their head intermittently but can't hold it up yet. They lie face down.</p>
+                <p>They stare indefinitely at surroundings and notice bright objects. They smile indefinitely and cry when hungry or uncomfortable.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p class="term">👶 2 months</p>
+                <p>The Posterior fontanelle (soft spot) closes. The baby raises their chest with arms and can hold their head erect in a mid-position. They can follow a moving light with their eyes! 👀</p>
+                <p>Social behavior begins—they smile back at you! They also learn that crying gets results (smart, right?). The sound of the cry varies depending on if they are hungry, sleepy, or in pain.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p class="term">👶 3 months</p>
+                <p>They hold their hands up and play with fingers. Head is steady. They lie on their back now. They show awareness of people, laugh aloud, and cry less. They smile specifically at their mother’s face. 😊</p>
+
+                <p class="term">👶 4-5 months</p>
+                <p>Increasingly aware of surroundings. They grasp objects with the <em>whole hand</em> and put them in their mouth (remember Proximo-distal?). They can sit without support. They drool a lot! They become talkative, respond to their name, and recognize strange places.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p class="term">👶 6-7 months</p>
+                <p>Teeth appear! Usually the lower 2 incisors. They balance well by leaning forward. They move backward in a sitting position by pushing with hands. They make sounds like "Ba", "Da", "Ma". They bounce when held up.</p>
+                <p>Emotionally, they are unstable—laughing one minute, crying the next. 🎭 They double their birth weight. Social attachment is indiscriminate (they like everyone).</p>
+            </div>
+
+            <div class="reveal-text">
+                <p class="term">👶 8-9 months</p>
+                <p>Sits alone steadily. Stands with help at 8 months, holding furniture by 9 months. Perfect hand-eye coordination. 🎯</p>
+                <p><strong>Stranger Danger!</strong> First fear reaction to strangers appears. They turn away and cry. Affection for family appears. They can put a nipple in and out of their mouth at will. They crawl with trunks off the floor. They may triple their birth weight.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p class="term">👶 10-12 months</p>
+                <p>Stands holding support, then stands alone. Walks with help. Can hold a crayon to make marks. Helps with dressing. Can say "Mama", "Dada". Knows their own name. Understands "NO". Very egocentric (concerned only with self). Can climb stairs by 13 months.</p>
+
+                <p class="term">👶 13-15 months</p>
+                <p>Can walk alone.</p>
+                <p>📝 <strong>Note on Nigerian/African Children:</strong> Studies have found Nigerian children are often faster in locomotion! They sit unsupported by 5-6 months and walk by 10 months. This is generally because African children are trained by siblings and parents.</p>
+                <p>After age 1, weight and height don't give the whole picture because genetics take over. Boys are heavier/taller, but girls mature faster.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h2>Positive Factors in Growth & Development</h2>
+                <p>Growth depends on many interdependent factors. Let's list the positive ones.</p>
+                
+                <p><strong>1. Heredity and Constitution:</strong> The fetus inherits genetics from both parents. Tall parents usually have tall kids. Some races are naturally bigger (like Scandinavians) while others are smaller (Asians).</p>
+                <p><strong>2. Prenatal Environment:</strong> Nutrition during pregnancy is key. After delivery, the environment matters more than genetics.</p>
+                <p><strong>3. Sex:</strong> Male infants are usually longer and heavier.</p>
+                <p><strong>4. Adequate Nutrition:</strong> Children need <em>more</em> nutrition than adults relative to size! Protein, fat, minerals, vitamins, water.</p>
+            </div>
+
+            <div class="reveal-text">
+                <p><strong>5. Safe Environment & Socio-Economic Status:</strong> Children develop better in good living conditions. Unfortunately, parents with low finances may struggle to maintain health and diet.</p>
+                <p><strong>6. Psychology:</strong> Love and attention are nutrients too! ❤️ Good parenting and play are essential.</p>
+                <p><strong>7. Exercise:</strong> Promotes muscle development. Fresh air and moderate sunshine are good (but not too much sun!).</p>
+                <p><strong>8. Ordinal Position in Family:</strong> This is interesting! The first child lacks older siblings to learn from. The last child might be slow because they are "petted" and have everything done for them. The "lone child" (only child) often develops intellect rapidly because they hang out with adults, but might be slow in motor skills.</p>
+                <p><strong>9. Internal Environment:</strong> Hormonal balance and intelligence. A high IQ child often develops better.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h2>Intelligence (IQ) 🧠</h2>
+                <p>Intelligence is the ability to adjust to new situations, think abstractly, or profit from experience.</p>
+                <p>How do we calculate IQ? It is the ratio between the Chronological Age (actual age) and Mental Age.</p>
+
+                <div class="formula-box">
+                    <div class="fraction">
+                        <span class="top">Mental Age</span>
+                        <span class="bottom">Chronological Age</span>
+                    </div>
+                    <span> x 100 = <strong>I.Q.</strong></span>
+                </div>
+
+                <p>Mental maturity is usually reached between 16-21 years. Normal IQ is <strong>90-109</strong>. Over 140 is "gifted". Below average represents retardation of varying degrees.</p>
+            </div>
+
+            <div class="reveal-text">
+                <h2>Development of Teeth 🦷</h2>
+                <p>Infants are born without teeth visible, but they have 20 deciduous (primary) teeth hiding in their jaw! They begin to calcify in the womb.</p>
+                <p>Eruption starts at 6-7 months. <strong>Myth Buster:</strong> Teething does NOT cause high fever or diarrhea. If a baby has those symptoms, investigate it—don't just blame the teeth!</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Tooth Type</th>
+                            <th>Eruption</th>
+                            <th>Shedding (Falling out)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Central Incisor</td>
+                            <td>6-7 months</td>
+                            <td>6-7½ years</td>
+                        </tr>
+                        <tr>
+                            <td>First Permanent Molar</td>
+                            <td>6-7 years</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>Second Baby Molar</td>
+                            <td>20 months</td>
+                            <td>11 years</td>
+                        </tr>
+                        <tr>
+                            <td>Lateral</td>
+                            <td>9-13 months</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>Canines</td>
+                            <td>16-20 months</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <td>First Molars</td>
+                            <td>13-19 months</td>
+                            <td>—</td>
+                        </tr>
+                         <tr>
+                            <td>2nd Molars</td>
+                            <td>25-33 months</td>
+                            <td>—</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="reveal-text">
+                <h2>The Child Growth Curve 📈</h2>
+                <p>Finally, let's talk about monitoring. The growth curve tells us if a child is healthy.</p>
+                <p>A growing child is a healthy child. We measure weight and height periodically (monthly for the first 6 months, then every 6 months). We plot dots on a chart and join them. If the line rises? Good! 👍 If it's flat? Not gaining weight. If falling? Losing weight. 📉</p>
+                <p>The chart has a "Road to Health" (the space between the upper line for well-fed kids and the lower line for malnourished kids). We want kids on that road!</p>
+                <p><strong>Pro Tip:</strong> The best way to assess health quickly is the <strong>Arm Circumference</strong>. Between 1-5 years, it remains stable. If it is <strong>less than 14cm</strong>, the child is malnourished. We use a tape measure or colored string on the upper left arm.</p>
+            </div>
+
+        </div>
+
+        <!-- VIP Notice (Continuous Flow) -->
+        <div class="vip-notice reveal-text">
+            <p>That brings us to the end of today's lecture on Growth and Development. I hope you found this comprehensive breakdown helpful!</p>
+            <p>Before you go, I have something special for you.</p>
+            
+            <p class="vip-text">Join our VIP if you're yet to, for more study materials and other bonuses (worth #115,000).</p>
+            
+            <p>For more details click below</p>
+            
+            <div class="vip-btn-container">
+                <div class="pointer-emoji">👇</div>
+                <a href="https://tinyurl.com/2dbtvx2b" class="vip-button">click Here</a>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Progress Bar Logic
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+
+        // Scroll Reveal Animation Logic
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            const revealElements = document.querySelectorAll('.reveal-text');
+            revealElements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+                                                                                                                                                       </html>
